@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imago Dei Media & Productions — DFW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;1,9..40,200&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a09;--off-black:#111110;--dark:#1a1a18;--mid:#333330;
+  --muted:#666660;--subtle:#999990;--rule:rgba(255,255,255,0.10);
+  --white:#ffffff;--off-white:#f5f4f0;--cream:#faf9f5;
+  --gold:#c8a96e;--gold-dim:#9a7e4f;
+  --display:'Bebas Neue',sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --nav-h:64px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--white);background:var(--black);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--mid)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);display:flex;align-items:center;padding:0 2.5rem;transition:background 0.4s,border-color 0.4s}
+nav.scrolled{background:rgba(10,10,9,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
+.nav-inner{width:100%;max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{cursor:pointer;text-decoration:none;display:flex;flex-direction:column;gap:0}
+.logo-word{font-family:var(--display);font-size:1.45rem;letter-spacing:0.08em;color:var(--white);line-height:1}
+.logo-sub{font-family:var(--sans);font-size:0.52rem;font-weight:300;letter-spacing:0.26em;text-transform:uppercase;color:rgba(255,255,255,0.4);line-height:1;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.7rem;font-weight:300;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,0.6);transition:color 0.2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-contact{font-size:0.66rem!important;font-weight:400!important;letter-spacing:0.18em!important;padding:0.5rem 1.25rem;border:1px solid rgba(255,255,255,0.3);color:var(--white)!important;transition:background 0.2s,border-color 0.2s!important}
+.nav-contact:hover{background:var(--white);color:var(--black)!important;border-color:var(--white)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1px;background:var(--white);transition:all 0.3s}
+
+/* PAGES */
+.page{display:none;min-height:100vh}.page.active{display:block}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:flex-end;overflow:hidden;background:var(--black)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(10,10,9,0.7) 70%,var(--black) 100%)}
+.hero-stills{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;opacity:0.22}
+.hs1{background:linear-gradient(135deg,#0d1520,#1a2030)}
+.hs2{background:linear-gradient(160deg,#1a1008,#2a1a0a)}
+.hs3{background:linear-gradient(120deg,#0d1a10,#152010)}
+.hs4{background:linear-gradient(200deg,#1a0a0a,#280d0d)}
+.hs5{background:linear-gradient(140deg,#080e1a,#101828)}
+.hs6{background:linear-gradient(160deg,#1a1004,#081218)}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,0.7) 100%)}
+.hero-content{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;padding:0 2.5rem 5rem}
+.hero-label{font-size:0.62rem;font-weight:300;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.3s}
+.hero-label::before{content:'';display:block;width:40px;height:1px;background:var(--gold)}
+.hero-headline{font-family:var(--display);font-size:clamp(5rem,10vw,11rem);line-height:0.92;letter-spacing:0.02em;color:var(--white);text-transform:uppercase;margin-bottom:2rem;opacity:0;animation:fadeUp 0.9s ease forwards 0.15s}
+.hero-headline .ghost{color:rgba(255,255,255,0.18)}
+.hero-headline .ital{font-family:var(--serif);font-style:italic;text-transform:none;font-size:0.5em;letter-spacing:0.01em;color:rgba(255,255,255,0.55)}
+.hero-sub{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.5s}
+.hero-desc{font-size:1rem;font-weight:200;color:rgba(255,255,255,0.55);max-width:440px;line-height:1.75}
+.hero-actions{display:flex;gap:1.5rem;align-items:center;flex-shrink:0}
+
+/* BUTTONS */
+.btn{font-family:var(--sans);font-size:0.68rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;padding:0.85rem 2rem;border:1px solid rgba(255,255,255,0.9);color:var(--white);background:transparent;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.2s,color 0.2s}
+.btn:hover{background:var(--white);color:var(--black)}
+.btn-fill{background:var(--white);color:var(--black)}.btn-fill:hover{background:transparent;color:var(--white)}
+.btn-dark{border-color:var(--black);color:var(--black)}.btn-dark:hover{background:var(--black);color:var(--white)}
+.ghost-btn{font-size:0.68rem;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);background:none;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:color 0.2s;padding:0}
+.ghost-btn::after{content:'→';transition:transform 0.2s}
+.ghost-btn:hover{color:var(--white)}.ghost-btn:hover::after{transform:translateX(4px)}
+
+/* MARQUEE */
+.marquee-bar{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--off-black);overflow:hidden;padding:1rem 0}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 24s linear infinite}
+.m-item{font-family:var(--display);font-size:0.9rem;letter-spacing:0.18em;color:rgba(255,255,255,0.25);padding:0 2.5rem;flex-shrink:0}
+.m-dot{color:var(--gold);padding:0;font-family:var(--display);font-size:0.9rem;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:7rem 0}
+.container{max-width:1440px;margin:0 auto;padding:0 2.5rem}
+.s-eye{font-size:0.6rem;font-weight:300;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem}
+.s-eye::before{content:'';display:block;width:28px;height:1px;background:var(--gold)}
+.s-eye.dk{color:var(--gold-dim)}.s-eye.dk::before{background:var(--gold-dim)}
+.s-title{font-family:var(--display);font-size:clamp(2.5rem,5vw,5.5rem);line-height:0.95;letter-spacing:0.03em;color:var(--white);text-transform:uppercase;margin-bottom:1.5rem}
+.s-title.dk{color:var(--black)}
+.s-body{font-size:1rem;font-weight:200;color:rgba(255,255,255,0.5);line-height:1.8;max-width:520px}
+.s-body.dk{color:rgba(0,0,0,0.5)}
+
+/* WORK GRID */
+.work-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem}
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.wc{cursor:pointer;overflow:hidden;position:relative;background:var(--dark)}
+.wc:hover .wc-img{transform:scale(1.04)}
+.wc-img{width:100%;height:100%;transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);display:flex;align-items:center;justify-content:center}
+.wc:nth-child(1) .wc-img{background:linear-gradient(135deg,#0d1520,#1a2030)}
+.wc:nth-child(2) .wc-img{background:linear-gradient(160deg,#1a1008,#2a1a0a)}
+.wc:nth-child(3) .wc-img{background:linear-gradient(120deg,#0d1a10,#152010)}
+.wc:nth-child(4) .wc-img{background:linear-gradient(200deg,#1a0a0a,#280d0d)}
+.wc:nth-child(5) .wc-img{background:linear-gradient(140deg,#080e1a,#101828)}
+.wc-info{position:absolute;bottom:0;left:0;right:0;padding:0 0 1.5rem 1.5rem;background:linear-gradient(to top,rgba(10,10,9,0.9) 0%,transparent 100%)}
+.wc-cat{font-size:0.56rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+.wc-name{font-family:var(--serif);font-size:1rem;font-style:italic;color:rgba(255,255,255,0.9)}
+.wc-a{grid-column:span 7;aspect-ratio:16/9}.wc-b{grid-column:span 5;aspect-ratio:4/3}
+.wc-c{grid-column:span 4;aspect-ratio:4/3}.wc-d{grid-column:span 4;aspect-ratio:4/3}.wc-e{grid-column:span 4;aspect-ratio:4/3}
+
+/* SERVICES STRIP */
+.svc-strip{background:var(--off-black);padding:5rem 0;border-top:1px solid var(--rule)}
+.svc-row{display:flex;gap:0;border-top:1px solid var(--rule)}
+.svc-row:last-child{border-bottom:1px solid var(--rule)}
+.svc-item{flex:1;padding:2.25rem 2rem;border-right:1px solid var(--rule);transition:background 0.2s}
+.svc-item:last-child{border-right:none}
+.svc-item:hover{background:rgba(255,255,255,0.03)}
+.svc-n{font-family:var(--display);font-size:3rem;line-height:1;letter-spacing:0.04em;color:rgba(255,255,255,0.06);margin-bottom:0.75rem}
+.svc-name{font-size:0.78rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.8);line-height:1.5;margin-bottom:0.75rem}
+.svc-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.svc-tag{font-size:0.54rem;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);border:1px solid rgba(255,255,255,0.12);padding:0.25rem 0.6rem}
+
+/* PHILOSOPHY */
+.philosophy{background:var(--cream);padding:8rem 0}
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center}
+.phil-quote{font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2.4rem);font-style:italic;color:var(--off-black);line-height:1.45;padding-left:2rem;border-left:2px solid var(--gold-dim);margin:2.5rem 0}
+.phil-body{font-size:0.95rem;font-weight:300;color:rgba(0,0,0,0.5);line-height:1.85}
+.phil-right{display:flex;flex-direction:column;gap:2px}
+.phil-stat{padding:2rem 2.5rem;background:var(--white);border:1px solid rgba(0,0,0,0.08);display:flex;align-items:baseline;gap:1.5rem}
+.phil-stat-n{font-family:var(--display);font-size:4rem;line-height:1;letter-spacing:0.04em;color:var(--off-black);flex-shrink:0}
+.phil-stat-label{font-size:0.72rem;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;color:rgba(0,0,0,0.4);line-height:1.6}
+
+/* CTA BAND */
+.cta-band{background:var(--white);border-top:1px solid rgba(0,0,0,0.08);border-bottom:1px solid rgba(0,0,0,0.08);padding:5rem 0;text-align:center}
+
+/* PORTFOLIO */
+.port-hero{padding:10rem 0 4rem;border-bottom:1px solid var(--rule)}
+.port-filters{display:flex;gap:0.25rem;margin-bottom:4rem;flex-wrap:wrap}
+.f-btn{font-size:0.62rem;font-weight:300;letter-spacing:0.16em;text-transform:uppercase;padding:0.55rem 1.1rem;border:1px solid var(--rule);background:none;color:rgba(255,255,255,0.4);cursor:pointer;transition:all 0.15s}
+.f-btn:hover,.f-btn.active{border-color:var(--white);color:var(--white);background:rgba(255,255,255,0.06)}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.port-item{position:relative;overflow:hidden;cursor:pointer;background:var(--dark);aspect-ratio:4/3}
+.port-item:hover .port-inner{transform:scale(1.05)}
+.port-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)}
+.port-item:nth-child(3n+1) .port-inner{background:linear-gradient(135deg,#0d1520,#1a2030)}
+.port-item:nth-child(3n+2) .port-inner{background:linear-gradient(160deg,#1a1008,#2a1a0a)}
+.port-item:nth-child(3n+3) .port-inner{background:linear-gradient(120deg,#0d1a10,#152010)}
+.port-label{position:absolute;bottom:0;left:0;right:0;padding:2rem 1.5rem 1.25rem;background:linear-gradient(to top,rgba(10,10,9,0.95) 0%,transparent 100%);transform:translateY(60%);transition:transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94)}
+.port-item:hover .port-label{transform:translateY(0)}
+.port-cat{font-size:0.55rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}
+.port-name{font-family:var(--serif);font-size:1.05rem;font-style:italic;color:rgba(255,255,255,0.9)}
+
+/* SERVICES PAGE */
+.svc-page-hero{padding:10rem 0 4rem;border-bottom:1px solid var(--rule)}
+.svc-full-row{display:grid;grid-template-columns:72px 1.2fr 1.8fr;gap:3rem;align-items:start;padding:3.5rem 0;border-bottom:1px solid var(--rule);transition:background 0.15s}
+.svc-full-row:hover{background:rgba(255,255,255,0.02);margin:0 -2.5rem;padding-left:2.5rem;padding-right:2.5rem}
+.svc-full-num{font-family:var(--serif);font-size:0.8rem;font-style:italic;color:var(--muted);padding-top:0.4rem}
+.svc-full-name{font-family:var(--display);font-size:2rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--white);margin-bottom:0.4rem;line-height:1}
+.svc-full-sub{font-size:0.62rem;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold)}
+.svc-full-desc{font-size:0.92rem;font-weight:200;color:rgba(255,255,255,0.5);line-height:1.8;margin-bottom:1.25rem}
+.svc-full-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.svc-full-tag{font-size:0.55rem;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.12);padding:0.3rem 0.7rem}
+
+/* ABOUT */
+.about-hero{min-height:65vh;display:flex;align-items:flex-end;padding-top:var(--nav-h);background:var(--black);position:relative;border-bottom:1px solid var(--rule)}
+.about-hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom right,#0d1520,#0a0a09);opacity:0.7}
+.about-hero-grid{position:relative;z-index:1;width:100%;max-width:1440px;margin:0 auto;padding:0 2.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:end}
+.about-headline{font-family:var(--display);font-size:clamp(4rem,8vw,9rem);line-height:0.9;letter-spacing:0.02em;text-transform:uppercase;color:var(--white)}
+.about-headline span{display:block;font-family:var(--serif);font-style:italic;text-transform:none;font-size:0.55em;color:rgba(255,255,255,0.35);letter-spacing:0}
+.about-role{font-size:0.62rem;font-weight:300;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
+.about-role::before{content:'';display:block;width:28px;height:1px;background:var(--gold)}
+.about-intro{font-size:1.05rem;font-weight:200;color:rgba(255,255,255,0.55);line-height:1.8;margin-bottom:2rem}
+.about-body-section{padding:6rem 0;border-bottom:1px solid var(--rule)}
+.about-two-col{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.about-body-text{font-size:0.95rem;font-weight:200;color:rgba(255,255,255,0.5);line-height:1.9}
+.gear-section{padding:6rem 0}
+.gear-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.gear-cat{background:var(--off-black);padding:2rem}
+.gear-cat-title{font-size:0.58rem;font-weight:400;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid var(--rule)}
+.gear-item{font-size:0.82rem;font-weight:200;color:rgba(255,255,255,0.45);padding:0.35rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:0.5rem}
+.gear-item::before{content:'';width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.2);flex-shrink:0}
+.gear-item:last-child{border-bottom:none}
+
+/* CONTACT */
+.contact-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:0;min-height:calc(100vh - var(--nav-h));padding-top:var(--nav-h)}
+.contact-left{padding:5rem 4rem 4rem;border-right:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between}
+.contact-headline{font-family:var(--display);font-size:clamp(3rem,6vw,6rem);line-height:0.9;letter-spacing:0.04em;text-transform:uppercase;color:var(--white);margin-bottom:1.5rem}
+.contact-sub{font-size:0.92rem;font-weight:200;color:rgba(255,255,255,0.45);line-height:1.8;margin-bottom:3rem;max-width:340px}
+.contact-detail{padding:1.25rem 0;border-top:1px solid var(--rule)}
+.contact-detail:last-child{border-bottom:1px solid var(--rule)}
+.contact-detail-l{font-size:0.56rem;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem}
+.contact-detail-v{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:rgba(255,255,255,0.8)}
+.contact-right{padding:5rem 4rem 4rem;background:var(--off-black)}
+.form-title{font-family:var(--display);font-size:1.5rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--white);margin-bottom:2.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem}
+label{font-size:0.56rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{width:100%;padding:0.85rem 1rem;border:1px solid var(--rule);background:rgba(255,255,255,0.04);font-family:var(--sans);font-size:0.88rem;font-weight:200;color:var(--white);outline:none;transition:border-color 0.2s;appearance:none}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,0.4)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.3)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;background-color:rgba(255,255,255,0.04)}
+select option{background:var(--dark);color:var(--white)}
+textarea{resize:vertical;min-height:120px}
+.form-submit{width:100%;padding:1rem;background:var(--white);color:var(--black);border:1px solid var(--white);font-family:var(--sans);font-size:0.68rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background 0.2s,color 0.2s;margin-top:0.5rem}
+.form-submit:hover{background:transparent;color:var(--white)}
+.form-success{display:none;text-align:center;padding:4rem 2rem}
+.form-success-icon{font-family:var(--display);font-size:6rem;color:var(--gold);line-height:1;margin-bottom:1rem}
+.form-success-msg{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:rgba(255,255,255,0.6)}
+
+/* FOOTER */
+footer{background:var(--off-black);border-top:1px solid var(--rule);padding:4rem 0 3rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-brand-word{font-family:var(--display);font-size:1.8rem;letter-spacing:0.06em;color:rgba(255,255,255,0.8);margin-bottom:0.25rem}
+.footer-brand-sub2{font-size:0.52rem;font-weight:300;letter-spacing:0.24em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:1.25rem}
+.footer-tagline{font-size:0.82rem;font-weight:200;color:rgba(255,255,255,0.25);line-height:1.7;max-width:260px}
+.footer-col-title{font-size:0.54rem;font-weight:400;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:1.25rem}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:0.6rem}
+.footer-links a{font-size:0.8rem;font-weight:200;color:rgba(255,255,255,0.35);text-decoration:none;cursor:pointer;transition:color 0.15s}
+.footer-links a:hover{color:rgba(255,255,255,0.85)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--rule);flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:0.65rem;font-weight:200;color:rgba(255,255,255,0.18);letter-spacing:0.06em}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .wc-a{grid-column:span 12}.wc-b{grid-column:span 6}
+  .wc-c,.wc-d,.wc-e{grid-column:span 4}
+  .phil-grid{grid-template-columns:1fr;gap:4rem}
+  .about-hero-grid{grid-template-columns:1fr;gap:2rem}
+  .contact-layout{grid-template-columns:1fr}
+  .contact-left{border-right:none;border-bottom:1px solid var(--rule);padding:6rem 2.5rem 3rem}
+  .contact-right{padding:3rem 2.5rem 4rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:3rem}
+  .gear-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(10,10,9,0.98);backdrop-filter:blur(20px);padding:2rem 2.5rem;gap:1.5rem;z-index:199;border-bottom:1px solid var(--rule)}
+  .hero-headline{font-size:clamp(3.5rem,14vw,6rem)}
+  .svc-row{flex-direction:column}
+  .svc-item{border-right:none;border-bottom:1px solid var(--rule)}
+  .svc-item:last-child{border-bottom:none}
+  .svc-full-row{grid-template-columns:1fr;gap:1rem}
+  .svc-full-row:hover{margin:0;padding-left:0;padding-right:0}
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .port-label{transform:translateY(0)}
+  .gear-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .about-two-col{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .container,.nav-inner{padding-left:1.25rem;padding-right:1.25rem}
+  nav{padding:0 1.25rem}
+  .hero-content{padding:0 1.25rem 3.5rem}
+  .port-grid{grid-template-columns:1fr}
+  .wc-b,.wc-c,.wc-d,.wc-e{grid-column:span 12}
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">
+      <span class="logo-word">Imago Dei</span>
+      <span class="logo-sub">Media &amp; Productions · DFW</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+      <li><a onclick="showPage('portfolio')" id="nav-portfolio">Work</a></li>
+      <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact" class="nav-contact">Get in Touch</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stills">
+      <div class="hs1"></div><div class="hs2"></div><div class="hs3"></div>
+      <div class="hs4"></div><div class="hs5"></div><div class="hs6"></div>
+    </div>
+    <div class="hero-vignette"></div>
+    <div class="hero-content">
+      <p class="hero-label">Dallas–Fort Worth · North Texas</p>
+      <h1 class="hero-headline">
+        Cinematic<br>
+        <span class="ghost">Production</span>
+        <span class="ital">Built for results.</span>
+      </h1>
+      <div class="hero-sub">
+        <p class="hero-desc">Full-service media and live event production — combining RED cinema cameras, broadcast-grade signal engineering, and strategic content thinking to serve churches, corporations, events, and brands across DFW.</p>
+        <div class="hero-actions">
+          <a class="btn btn-fill" onclick="showPage('portfolio')">View Our Work</a>
+          <button class="ghost-btn" onclick="showPage('contact')">Start a Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="m-item">Live Broadcast</span><span class="m-dot">·</span>
+      <span class="m-item">Brand Film</span><span class="m-dot">·</span>
+      <span class="m-item">Church Production</span><span class="m-dot">·</span>
+      <span class="m-item">Corporate Video</span><span class="m-dot">·</span>
+      <span class="m-item">RED Cinema</span><span class="m-dot">·</span>
+      <span class="m-item">Event Coverage</span><span class="m-dot">·</span>
+      <span class="m-item">AV Systems</span><span class="m-dot">·</span>
+      <span class="m-item">Photography</span><span class="m-dot">·</span>
+      <span class="m-item">Live Broadcast</span><span class="m-dot">·</span>
+      <span class="m-item">Brand Film</span><span class="m-dot">·</span>
+      <span class="m-item">Church Production</span><span class="m-dot">·</span>
+      <span class="m-item">Corporate Video</span><span class="m-dot">·</span>
+      <span class="m-item">RED Cinema</span><span class="m-dot">·</span>
+      <span class="m-item">Event Coverage</span><span class="m-dot">·</span>
+      <span class="m-item">AV Systems</span><span class="m-dot">·</span>
+      <span class="m-item">Photography</span><span class="m-dot">·</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="work-intro">
+        <div><p class="s-eye">Selected Work</p><h2 class="s-title" style="font-size:clamp(2rem,4vw,3.5rem)">Recent Projects</h2></div>
+        <button class="ghost-btn" onclick="showPage('portfolio')">View All Work</button>
+      </div>
+      <div class="work-grid">
+        <div class="wc wc-a" onclick="showPage('portfolio')">
+          <div class="wc-img"></div>
+          <div class="wc-info"><div class="wc-cat">Live Production</div><div class="wc-name">Multi-Camera Conference Broadcast</div></div>
+        </div>
+        <div class="wc wc-b" onclick="showPage('portfolio')">
+          <div class="wc-img"></div>
+          <div class="wc-info"><div class="wc-cat">Brand Film</div><div class="wc-name">Dealership Campaign</div></div>
+        </div>
+        <div class="wc wc-c" onclick="showPage('portfolio')">
+          <div class="wc-img"></div>
+          <div class="wc-info"><div class="wc-cat">Corporate</div><div class="wc-name">Executive Testimonials</div></div>
+        </div>
+        <div class="wc wc-d" onclick="showPage('portfolio')">
+          <div class="wc-img"></div>
+          <div class="wc-info"><div class="wc-cat">Event Coverage</div><div class="wc-name">Christmas Cantata</div></div>
+        </div>
+        <div class="wc wc-e" onclick="showPage('portfolio')">
+          <div class="wc-img"></div>
+          <div class="wc-info"><div class="wc-cat">Church</div><div class="wc-name">Hybrid Worship Broadcast</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="svc-strip">
+    <div class="container">
+      <div style="margin-bottom:3rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+        <div><p class="s-eye">What We Do</p><h2 class="s-title" style="font-size:clamp(2rem,4vw,3.5rem)">Capabilities</h2></div>
+        <button class="ghost-btn" onclick="showPage('services')">Full Service List</button>
+      </div>
+      <div class="svc-row">
+        <div class="svc-item"><div class="svc-n">01</div><div class="svc-name">Live Broadcast &amp; Livestream</div><div class="svc-tags"><span class="svc-tag">Multicam</span><span class="svc-tag">IMAG</span><span class="svc-tag">Hybrid Events</span></div></div>
+        <div class="svc-item"><div class="svc-n">02</div><div class="svc-name">Corporate Video</div><div class="svc-tags"><span class="svc-tag">Testimonials</span><span class="svc-tag">Training</span><span class="svc-tag">Leadership</span></div></div>
+        <div class="svc-item"><div class="svc-n">03</div><div class="svc-name">Brand Film &amp; Commercial</div><div class="svc-tags"><span class="svc-tag">Cinematic</span><span class="svc-tag">Dealerships</span><span class="svc-tag">Products</span></div></div>
+        <div class="svc-item"><div class="svc-n">04</div><div class="svc-name">Church &amp; Event Coverage</div><div class="svc-tags"><span class="svc-tag">Conferences</span><span class="svc-tag">Cantatas</span><span class="svc-tag">Services</span></div></div>
+        <div class="svc-item" style="border-right:none"><div class="svc-n">05</div><div class="svc-name">AV &amp; Photography</div><div class="svc-tags"><span class="svc-tag">Signal Routing</span><span class="svc-tag">Headshots</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="philosophy">
+    <div class="container">
+      <div class="phil-grid">
+        <div>
+          <p class="s-eye dk">Our Approach</p>
+          <h2 class="s-title dk" style="font-size:clamp(2rem,4vw,3.5rem)">We solve production problems.</h2>
+          <div class="phil-quote">"How do we make this event look professional? How do we create content that actually drives leads? How do we build a repeatable system?"</div>
+          <p class="phil-body">Most production companies do one thing well. Imago Dei bridges cinema, broadcast, AV, audio, and content strategy — so you get one team that solves the whole problem. We think in signal chains, not just camera angles.</p>
+          <button class="btn btn-dark" style="margin-top:2.5rem" onclick="showPage('about')">About the Company</button>
+        </div>
+        <div class="phil-right">
+          <div class="phil-stat"><div class="phil-stat-n">RED</div><div class="phil-stat-label">Monstro 8K VV &amp; Komodo 6K<br>Cinema cameras</div></div>
+          <div class="phil-stat"><div class="phil-stat-n">5+</div><div class="phil-stat-label">Camera systems<br>in our arsenal</div></div>
+          <div class="phil-stat"><div class="phil-stat-n">6</div><div class="phil-stat-label">Service categories<br>one unified team</div></div>
+          <div class="phil-stat"><div class="phil-stat-n">DFW</div><div class="phil-stat-label">Based Denton County<br>serving all North Texas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="container" style="text-align:center;max-width:700px">
+      <p class="s-eye dk" style="justify-content:center">Ready to Work Together?</p>
+      <h2 class="s-title dk" style="font-size:clamp(2.5rem,5vw,5rem);margin-bottom:1rem">Let's make something<br><span style="font-family:var(--serif);text-transform:none;font-style:italic;font-size:0.9em;letter-spacing:-0.01em">excellent.</span></h2>
+      <p class="s-body dk" style="margin:0 auto 2.5rem;text-align:center">Every great project starts with a conversation. Tell us what you're building and we'll tell you how we can help.</p>
+      <a class="btn btn-dark" onclick="showPage('contact')">Start the Conversation</a>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+
+<!-- PORTFOLIO -->
+<div class="page" id="page-portfolio">
+  <div class="port-hero">
+    <div class="container">
+      <p class="s-eye">Portfolio</p>
+      <h1 class="s-title">Selected<br>Work</h1>
+      <p class="s-body" style="margin-top:1rem">Live events, corporate productions, brand films, and event coverage — produced with precision across DFW.</p>
+    </div>
+  </div>
+  <div class="section" style="padding-top:3rem">
+    <div class="container">
+      <div class="port-filters">
+        <button class="f-btn active" onclick="filterPort('all',this)">All Work</button>
+        <button class="f-btn" onclick="filterPort('live',this)">Live Production</button>
+        <button class="f-btn" onclick="filterPort('corporate',this)">Corporate</button>
+        <button class="f-btn" onclick="filterPort('brand',this)">Brand Film</button>
+        <button class="f-btn" onclick="filterPort('event',this)">Event Coverage</button>
+        <button class="f-btn" onclick="filterPort('photo',this)">Photography</button>
+      </div>
+      <div class="port-grid" id="portGrid">
+        <div class="port-item" data-cat="live"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Live Production</div><div class="port-name">Multi-Camera Conference Broadcast</div></div></div>
+        <div class="port-item" data-cat="corporate"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Corporate</div><div class="port-name">Leadership Testimonial Series</div></div></div>
+        <div class="port-item" data-cat="brand"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Brand Film</div><div class="port-name">Dealership Campaign, DFW</div></div></div>
+        <div class="port-item" data-cat="event"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Event Coverage</div><div class="port-name">Christmas Cantata Capture</div></div></div>
+        <div class="port-item" data-cat="live"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Live Production</div><div class="port-name">Hybrid Worship Broadcast</div></div></div>
+        <div class="port-item" data-cat="corporate"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Corporate</div><div class="port-name">Employee Training Series</div></div></div>
+        <div class="port-item" data-cat="photo"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Photography</div><div class="port-name">Corporate Headshot Day</div></div></div>
+        <div class="port-item" data-cat="brand"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Brand Film</div><div class="port-name">Local Business Brand Piece</div></div></div>
+        <div class="port-item" data-cat="event"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Event Coverage</div><div class="port-name">Grand Opening + Same-Day Reel</div></div></div>
+        <div class="port-item" data-cat="live"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Live Production</div><div class="port-name">Conference IMAG System, Sanger TX</div></div></div>
+        <div class="port-item" data-cat="corporate"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Corporate</div><div class="port-name">Recruiting Video</div></div></div>
+        <div class="port-item" data-cat="brand"><div class="port-inner"></div><div class="port-label"><div class="port-cat">Brand Film</div><div class="port-name">Auto Spa Brand Story</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SERVICES -->
+<div class="page" id="page-services">
+  <div class="svc-page-hero">
+    <div class="container">
+      <p class="s-eye">What We Do</p>
+      <h1 class="s-title">Services &amp;<br>Capabilities</h1>
+      <p class="s-body" style="margin-top:1rem">We don't just capture video. We solve production problems — from signal chain to final deliverable.</p>
+    </div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div class="container">
+      <div class="svc-full-row">
+        <div class="svc-full-num">01</div>
+        <div><div class="svc-full-name">Live Broadcast &amp; Livestream</div><div class="svc-full-sub">Multicam · Hybrid Events · Church &amp; Conference</div></div>
+        <div><p class="svc-full-desc">Full signal-chain live production from camera acquisition through switching, encoding, and delivery to multiple outputs simultaneously. We think in broadcast terms — covering cameras, graphics, audio integration, IMAG, overflow rooms, and online audiences in one coordinated system. Volunteer-friendly workflows. Zero-burnout crew planning.</p><div class="svc-full-tags"><span class="svc-full-tag">Multicam Livestream</span><span class="svc-full-tag">IMAG Systems</span><span class="svc-full-tag">Hybrid Events</span><span class="svc-full-tag">OBS Graphics Integration</span><span class="svc-full-tag">ISO Recording</span><span class="svc-full-tag">FOH Audio Integration</span><span class="svc-full-tag">Redundancy Planning</span></div></div>
+      </div>
+      <div class="svc-full-row">
+        <div class="svc-full-num">02</div>
+        <div><div class="svc-full-name">Corporate Video</div><div class="svc-full-sub">Interviews · Testimonials · Training &amp; Communications</div></div>
+        <div><p class="svc-full-desc">Polished, business-outcome-focused video that does real work. Testimonials that convert, training content that teaches, recruiting videos that attract, and executive messaging that builds authority. We think in deliverable systems — not single videos.</p><div class="svc-full-tags"><span class="svc-full-tag">Customer Testimonials</span><span class="svc-full-tag">Training Content</span><span class="svc-full-tag">Leadership Messaging</span><span class="svc-full-tag">Event Recaps</span><span class="svc-full-tag">Recruiting Videos</span><span class="svc-full-tag">Social Cutdowns</span></div></div>
+      </div>
+      <div class="svc-full-row">
+        <div class="svc-full-num">03</div>
+        <div><div class="svc-full-name">Brand Film &amp; Commercial</div><div class="svc-full-sub">Premium Storytelling · Cinematic Advertising</div></div>
+        <div><p class="svc-full-desc">Cinema-grade brand films and commercial content built on premium lighting, precision lensing, and high-end color finishing. For businesses that want to be remembered — not just recognized. Elite commercial aesthetic, DFW market delivery.</p><div class="svc-full-tags"><span class="svc-full-tag">Brand Films</span><span class="svc-full-tag">Product Spots</span><span class="svc-full-tag">Dealership Content</span><span class="svc-full-tag">Cinematic Advertising</span><span class="svc-full-tag">Social Campaigns</span></div></div>
+      </div>
+      <div class="svc-full-row">
+        <div class="svc-full-num">04</div>
+        <div><div class="svc-full-name">Church &amp; Event Coverage</div><div class="svc-full-sub">Services · Conferences · Performances</div></div>
+        <div><p class="svc-full-desc">We understand ministry and event dynamics — from worship flow to cantata logistics. Multi-deliverable outputs: full edits, individual song edits, highlight reels, archival masters, and social content from a single production day. Ministry-minded professionalism throughout.</p><div class="svc-full-tags"><span class="svc-full-tag">Worship Services</span><span class="svc-full-tag">Cantatas &amp; Performances</span><span class="svc-full-tag">Conference Coverage</span><span class="svc-full-tag">Grand Openings</span><span class="svc-full-tag">Community Events</span></div></div>
+      </div>
+      <div class="svc-full-row">
+        <div class="svc-full-num">05</div>
+        <div><div class="svc-full-name">AV Systems Support</div><div class="svc-full-sub">Signal Routing · Switcher Operation · Display Systems</div></div>
+        <div><p class="svc-full-desc">Technical AV support with a production mindset. We understand switchers, matrix routing, converters, encoding infrastructure, and display feed distribution — setup, operation, or consulting on permanent or event-based systems.</p><div class="svc-full-tags"><span class="svc-full-tag">ATEM Switchers</span><span class="svc-full-tag">Signal Routing</span><span class="svc-full-tag">Display Feeds</span><span class="svc-full-tag">Encoder Setup</span><span class="svc-full-tag">Teranex Conversion</span></div></div>
+      </div>
+      <div class="svc-full-row">
+        <div class="svc-full-num">06</div>
+        <div><div class="svc-full-name">Photography</div><div class="svc-full-sub">Headshots · Events · Brand Portraiture</div></div>
+        <div><p class="svc-full-desc">Corporate headshots, event photography, brand portraiture, and family sessions — held to the same quality standard as our motion work. Clean, intentional, and usable across every channel.</p><div class="svc-full-tags"><span class="svc-full-tag">Corporate Headshots</span><span class="svc-full-tag">Event Photography</span><span class="svc-full-tag">Couples &amp; Families</span><span class="svc-full-tag">Brand Assets</span></div></div>
+      </div>
+
+      <div style="margin-top:5rem;padding:3.5rem;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;background:var(--off-black)">
+        <div><p class="s-eye" style="margin-bottom:0.75rem">Ready to discuss?</p><h3 style="font-family:var(--display);font-size:2rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--white)">Every project starts with a conversation.</h3></div>
+        <a class="btn" onclick="showPage('contact')">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-grid">
+      <div>
+        <h1 class="about-headline">Imago<br>Dei<span>Media &amp; Productions</span></h1>
+      </div>
+      <div>
+        <p class="about-role">DFW-Based Cinematic &amp; Broadcast Production</p>
+        <p class="about-intro">A serious production company built at the intersection of cinema, broadcast, AV, and strategic content — serving churches, businesses, events, and brands across Dallas–Fort Worth and North Texas.</p>
+        <a class="btn" onclick="document.getElementById('about-body').scrollIntoView({behavior:'smooth'})">Read Our Story</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="about-body" class="about-body-section">
+    <div class="container">
+      <div class="about-two-col">
+        <div>
+          <p class="s-eye">Our Story</p>
+          <h2 class="s-title" style="font-size:clamp(2rem,3.5vw,3.5rem);margin-bottom:2rem">Production that means something.</h2>
+          <p class="about-body-text">Imago Dei is Latin for "image of God" — a reminder that the work of capturing, crafting, and communicating carries real weight. We take that seriously. Every frame, every event, every deliverable is made with the same conviction: the work should be excellent.</p>
+          <p class="about-body-text" style="margin-top:1.5rem">We operate as a lean, owner-led production company with the gear, depth, and thinking of a much larger operation. Personal attention of a boutique firm. Technical capability of a full-scale production house. Without the overhead you don't need.</p>
+        </div>
+        <div>
+          <p class="s-eye">What Sets Us Apart</p>
+          <h2 class="s-title" style="font-size:clamp(2rem,3.5vw,3.5rem);margin-bottom:2rem">Unusually technical. Genuinely cinematic.</h2>
+          <p class="about-body-text">Most AV operators can route signals but can't make images feel premium. Most videographers know cameras but don't understand broadcast signal chains. We bridge both — speaking fluently about codecs, switchers, color science, and ISO workflows, then making the result look like a premium color grade.</p>
+          <p class="about-body-text" style="margin-top:1.5rem">We sit at the intersection of filmmaker, broadcast operator, AV technician, audio engineer, editor, colorist-in-training, and production strategist — all in service of clients who need the whole problem solved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gear-section">
+    <div class="container">
+      <div style="margin-bottom:3rem">
+        <p class="s-eye">Equipment</p>
+        <h2 class="s-title" style="font-size:clamp(2rem,4vw,4rem)">Production Arsenal</h2>
+        <p class="s-body" style="margin-top:0.75rem">Built for the full chain — acquisition through post. No rental gaps. No image quality compromises.</p>
+      </div>
+      <div class="gear-grid">
+        <div class="gear-cat">
+          <div class="gear-cat-title">Cameras</div>
+          <div class="gear-item">RED Monstro 8K VV</div>
+          <div class="gear-item">RED Komodo 6K</div>
+          <div class="gear-item">Canon EOS R5</div>
+          <div class="gear-item">Blackmagic Pocket 6K</div>
+          <div class="gear-item">Blackmagic Pocket 4K</div>
+        </div>
+        <div class="gear-cat">
+          <div class="gear-cat-title">Lighting</div>
+          <div class="gear-item">Aputure 600D Pro ×2 + Fresnels</div>
+          <div class="gear-item">Litepanels 1×1 Hard ×3</div>
+          <div class="gear-item">Litepanels 2×1 Soft ×2</div>
+          <div class="gear-item">Kino Flo 4×4</div>
+          <div class="gear-item">Nanlite Tubes ×2, Cinelight Mat</div>
+          <div class="gear-item">Aputure 60x, B7c ×2, MC ×4</div>
+        </div>
+        <div class="gear-cat">
+          <div class="gear-cat-title">Live Production</div>
+          <div class="gear-item">ATEM Mini Extreme ISO</div>
+          <div class="gear-item">ATEM Production Studio 4K</div>
+          <div class="gear-item">HyperDeck Studio 4K Pro</div>
+          <div class="gear-item">Osprey Talon UHD-SC 12G-SDI</div>
+          <div class="gear-item">Teranex Mini Converters</div>
+          <div class="gear-item">Matrix/Splitter Infrastructure</div>
+        </div>
+        <div class="gear-cat">
+          <div class="gear-cat-title">Audio</div>
+          <div class="gear-item">Allen &amp; Heath SQ5</div>
+          <div class="gear-item">QSC TouchMix-8</div>
+          <div class="gear-item">Sennheiser ew G4</div>
+          <div class="gear-item">DPA 4266 + MicroDot/TA4F</div>
+          <div class="gear-item">Tascam DR-70D</div>
+        </div>
+        <div class="gear-cat">
+          <div class="gear-cat-title">Lenses</div>
+          <div class="gear-item">Zeiss Otus Series</div>
+          <div class="gear-item">Canon 70–200 f/2.8L III</div>
+          <div class="gear-item">Canon RF 24–70</div>
+          <div class="gear-item">Canon 28–300 L</div>
+          <div class="gear-item">Tokina 11–16</div>
+        </div>
+        <div class="gear-cat">
+          <div class="gear-cat-title">Post Production</div>
+          <div class="gear-item">DaVinci Resolve</div>
+          <div class="gear-item">Final Cut Pro</div>
+          <div class="gear-item">Adobe Creative Suite</div>
+          <div class="gear-item">OBS Studio</div>
+          <div class="gear-item">HDR &amp; Cinema Color Grading</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <div>
+        <p class="s-eye">Let's Work Together</p>
+        <h1 class="contact-headline">Start a<br>Project.</h1>
+        <p class="contact-sub">Tell us what you're building. We'll respond with honest thinking about how we can help — and what it would take to do it well.</p>
+        <div class="contact-detail"><div class="contact-detail-l">Service Area</div><div class="contact-detail-v">Dallas–Fort Worth &amp; North Texas</div></div>
+        <div class="contact-detail"><div class="contact-detail-l">Based In</div><div class="contact-detail-v">Denton County, TX</div></div>
+        <div class="contact-detail"><div class="contact-detail-l">Response Time</div><div class="contact-detail-v">Within 24–48 hours</div></div>
+        <div class="contact-detail"><div class="contact-detail-l">Travel</div><div class="contact-detail-v">Regional travel available</div></div>
+      </div>
+      <p style="font-size:0.62rem;font-weight:200;color:var(--muted);letter-spacing:0.08em;line-height:1.7;margin-top:3rem">Imago Dei Media &amp; Productions<br>Denton County · DFW · North Texas</p>
+    </div>
+    <div class="contact-right">
+      <div id="contactForm">
+        <div class="form-title">Tell us about your project</div>
+        <div class="form-row">
+          <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" placeholder="John"></div>
+          <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Smith"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="john@company.com"></div>
+          <div class="form-group"><label for="phone">Phone (optional)</label><input type="tel" id="phone" placeholder="(817) 555-0100"></div>
+        </div>
+        <div class="form-group"><label for="org">Organization / Company</label><input type="text" id="org" placeholder="Your church, business, or organization"></div>
+        <div class="form-group">
+          <label for="service">Service Interest</label>
+          <select id="service">
+            <option value="" disabled selected>Select a service...</option>
+            <option>Live Broadcast / Livestream</option>
+            <option>Corporate Video &amp; Testimonials</option>
+            <option>Brand Film &amp; Commercial</option>
+            <option>Church &amp; Event Coverage</option>
+            <option>AV Systems Support</option>
+            <option>Photography</option>
+            <option>Multiple / Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="message">Project Details</label><textarea id="message" placeholder="Describe your project, event date, location, and anything else that would help us understand what you need."></textarea></div>
+        <button class="form-submit" onclick="submitForm()">Send Message</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="form-success-icon">✓</div>
+        <p class="form-success-msg">Message received.<br>We'll be in touch within 24–48 hours.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-word">Imago Dei</div>
+        <div class="footer-brand-sub2">Media &amp; Productions · DFW</div>
+        <p class="footer-tagline">Cinema-grade production. Broadcast-level thinking. Built for churches, businesses, and brands that take their presentation seriously.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('portfolio')">Work</a></li>
+          <li><a onclick="showPage('services')">Services</a></li>
+          <li><a onclick="showPage('about')">About</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('services')">Live Broadcast</a></li>
+          <li><a onclick="showPage('services')">Corporate Video</a></li>
+          <li><a onclick="showPage('services')">Brand Film</a></li>
+          <li><a onclick="showPage('services')">Church &amp; Events</a></li>
+          <li><a onclick="showPage('services')">Photography</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Location</div>
+        <ul class="footer-links">
+          <li><a>Dallas–Fort Worth</a></li>
+          <li><a>Denton County, TX</a></li>
+          <li><a>Sanger · Valley View</a></li>
+          <li><a>Regional Travel Available</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Imago Dei Media &amp; Productions. All rights reserved.</span>
+      <span class="footer-copy">Denton County · DFW · North Texas</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0);}
+  const nl=document.getElementById('nav-'+id);
+  if(nl)nl.classList.add('active');
+  const navLinks=document.getElementById('navLinks');
+  if(navLinks.classList.contains('open'))navLinks.classList.remove('open');
+}
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open')}
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40);
+},{passive:true});
+function filterPort(cat,btn){
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.port-item').forEach(item=>{
+    item.style.display=(cat==='all'||item.dataset.cat===cat)?'block':'none';
+  });
+}
+function submitForm(){
+  const req=['fname','lname','email','service'];
+  let ok=true;
+  req.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el.value){el.style.borderColor='rgba(200,80,80,0.6)';ok=false;}
+    else el.style.borderColor='';
+  });
+  if(!ok)return;
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
